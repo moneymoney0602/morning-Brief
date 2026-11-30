@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Morning Brief</title>
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+<div class="viz-root">
+  <header class="top">
+    <div class="greet">
+      <h1 id="greeting">Good morning</h1>
+      <p class="muted" id="today"></p>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" class="tab" data-tab="econ" aria-selected="true">Economy</button>
+      <button role="tab" class="tab" data-tab="war" aria-selected="false">War &amp; Politics</button>
+    </nav>
+    <div class="tools">
+      <span class="muted small" id="updated"></span>
+      <button class="icon-btn" id="refresh" title="Reload data">⟳</button>
+      <button class="icon-btn" id="theme" title="Toggle dark / light">◐</button>
+      <button class="icon-btn" id="settings-btn" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+  <details id="errors" class="errors" hidden><summary></summary><ul></ul></details>
+
+  <main>
+    <section id="tab-econ" class="tabpanel">
+      <h2 class="section-title">Gold &amp; silver — Chennai <span class="muted small">₹ per gram, board rate</span></h2>
+      <div class="grid tiles" id="metal-tiles"></div>
+      <div class="grid two">
+        <div class="card">
+          <div class="card-head"><h3>This week · Mon–Sun</h3><span class="muted small">change vs previous day</span></div>
+          <div id="week-table"></div>
+        </div>
+        <div class="card" id="metal-chart-card"></div>
+      </div>
+
+      <h2 class="section-title">The dollar &amp; markets <span class="muted small">what moves your money</span></h2>
+      <div class="filters" id="ind-filter"></div>
+      <div class="grid cards3" id="indicators"></div>
+
+      <h2 class="section-title">Economy news</h2>
+      <div class="grid cards2" id="econ-news"></div>
+
+      <h2 class="section-title">Developments — Chennai &amp; India <span class="muted small">metro, roads, malls, hospitals, housing</span></h2>
+      <div class="filters" id="dev-filters"></div>
+      <div class="grid two">
+        <div class="card" id="dev-cat-card"></div>
+        <div class="card" id="dev-area-card"></div>
+      </div>
+      <div class="card"><ul class="news dev" id="dev-list"></ul></div>
+    </section>
+
+    <section id="tab-war" class="tabpanel" hidden>
+      <h2 class="section-title">Conflict hotspots <span class="muted small">how much the world is talking about each</span></h2>
+      <div class="grid two">
+        <div class="card" id="hot-rank-card"></div>
+        <div class="card" id="hot-trend-card"></div>
+      </div>
+      <div class="grid cards3" id="hotspots"></div>
+      <h2 class="section-title">Politics &amp; diplomacy</h2>
+      <div class="grid cards3" id="politics"></div>
+    </section>
+  </main>
+
+  <footer class="muted small" id="footer"></footer>
+
+  <dialog id="settings">
+    <form method="dialog">
+      <h3>Settings</h3>
+      <label>Data URL (your GitHub repo's <code>data/latest.json</code>)
+        <input id="data-url" type="url" placeholder="https://raw.githubusercontent.com/USER/REPO/main/data/latest.json" size="70">
+      </label>
+      <p class="muted small">Leave empty to view sample data. Format:
+        <code>https://raw.githubusercontent.com/&lt;github-user&gt;/&lt;repo&gt;/main/data/latest.json</code></p>
+      <div class="row-end">
+        <button value="cancel">Cancel</button>
+        <button value="save" class="primary" id="save-settings">Save</button>
+      </div>
+    </form>
+  </dialog>
+</div>
+<script src="lib/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
